@@ -1,0 +1,31 @@
+// src/server.ts
+import express, { Application } from 'express';
+import cors from 'cors';
+import { errorHandler } from './_middleware/errorHandler';
+import { initialize } from './_helpers/db';
+import usersController from './users/users.controller';
+
+const app: Application = express();
+
+// always try to parse body as JSON even when Content-Type header is missing or incorrect
+app.use(express.json({ type: '*/*' }));
+app.use(express.urlencoded({ extended: true }));
+app.use(cors());
+
+app.use('/users', usersController);
+
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 4000;
+
+initialize()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`Server is running on http://localhost:${PORT}`);
+            console.log(`Test with: POST /user with { email, password, ...}`);
+        });
+    })
+    .catch((err) => {
+        console.error('Failed to initialize database:', err);
+        process.exit(1);
+    });
