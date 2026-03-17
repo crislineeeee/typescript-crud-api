@@ -4,7 +4,11 @@ import mysql from 'mysql2/promise';
 import { Sequelize } from 'sequelize';
 
 export interface Database{
-    User: any; 
+    User: any;
+    Department: any;
+    Employee: any;
+    Request: any;
+    Transfer: any;
 }
 
 export const db: Database = {} as Database;
@@ -20,6 +24,18 @@ export async function initialize(): Promise<void> {
 
     const { default: userModel } = await import('../users/user.model');
     db.User = userModel(sequelize);
+
+    const { default: departmentModel } = await import('../department/department.model');
+    db.Department = departmentModel(sequelize);
+
+    const { default: employeeModel } = await import('../employee/employee.model');
+    db.Employee = employeeModel(sequelize);
+
+    const { default: requestModel } = await import('../request/request.model');
+    db.Request = requestModel(sequelize);
+
+    const { default: transferModel } = await import('../transfer/transfer.model');
+    db.Transfer = transferModel(sequelize);
 
     await sequelize.sync({ alter: true });
 

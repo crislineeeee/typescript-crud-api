@@ -10,7 +10,6 @@ export interface UserAttributes {
     firstName: string;
     lastName: string;
     role: string;
-    isVerified: boolean; 
     createdAt: Date;
     updatedAt: Date;
 }
@@ -29,7 +28,6 @@ export class User
     public firstName!: string;
     public lastName!: string;
     public role!: string;
-    public isVerified!: boolean; 
     public readonly createdAt!: Date;
     public readonly updatedAt!: Date;
 }
@@ -66,11 +64,6 @@ export default function (sequelize: Sequelize): typeof User{
             role: {
                 type: DataTypes.STRING,
                 allowNull: false,
-            },
-            isVerified: { 
-                type: DataTypes.BOOLEAN,
-                allowNull: false,
-                defaultValue: false,
             },
             createdAt: {
                 type: DataTypes.DATE,
